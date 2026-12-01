@@ -1,9 +1,8 @@
-**Pictures inside SVG drawings now follow the same local-file rules as every other picture. A security fix: update if you convert HTML you do not control.**
+**A security fix for computers with Chrome or Chromium installed: a page's scripts can no longer read the computer's files through the browser. Update if you convert HTML you do not control.**
 
-- A picture named inside an SVG drawing, by `<image>` or `<feImage>`, is read only where the page may read files, as an `<img>` is: never while local files are blocked (the default), only inside the `--allow` folders, anywhere with `--enable-local-file-access`. Before, such a picture was read from any file on the computer, so a page could copy a picture from the server's disk into its PDF.
-- A picture blocked this way is reported as wkhtmltopdf reports it ("Blocked access to file …"), and the run ends with code 1, as with wkhtmltopdf. One named with a plain `href`, which wkhtmltopdf never loads, is left out without a message.
-- An SVG file shown as a picture (`<img src="logo.svg">`, a background) shows only the pictures it carries in itself (`data:`): as with wkhtmltopdf, nothing it names is read or fetched.
-- Pictures from the web inside a page's drawings now print, as with wkhtmltopdf.
+- A page whose script needs what marqius-wkhtmltopdf does not run itself (`fetch`, `XMLHttpRequest`, modules) ran again in Chrome or Chromium when one was installed. There, its scripts could read any file on the computer into the PDF, even with local files blocked (the default) or limited by `--allow`, and the run ended without a warning.
+- Now a browser is used only with `--enable-local-file-access`, when the page may read every local file anyway. By default and with `--allow`, such a page prints as marqius-wkhtmltopdf's own run of its scripts leaves it, as on a computer with no browser; `--debug-javascript` says why no browser was used.
+- Not affected: the Docker images (they have no browser), computers without Chrome or Chromium, and runs with `MARQIUS_NO_BROWSER` set.
 
 Every file below was built by this repository's release workflow on GitHub's own machines, with build provenance and a software bill of materials (SBOM). Check a file before you run it:
 
@@ -14,5 +13,5 @@ gh attestation verify marqius-wkhtmltopdf-linux-x86_64 -R marqiushq/marqius-wkht
 Check a Docker image with:
 
 ```
-gh attestation verify oci://marqius/wkhtmltopdf:0.12.17 -R marqiushq/marqius-wkhtmltopdf
+gh attestation verify oci://marqius/wkhtmltopdf:0.12.18 -R marqiushq/marqius-wkhtmltopdf
 ```
