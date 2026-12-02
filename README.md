@@ -80,7 +80,7 @@ docker run --rm -v "$PWD:/data" marqius/wkhtmltopdf invoice.html invoice.pdf
 gem "marqius-wkhtmltopdf"
 ```
 
-Do you work on a Mac and deploy to Linux? Add Linux to your `Gemfile.lock` once with `bundle lock --add-platform x86_64-linux aarch64-linux`. If your code names the program, point it at `MarqiusWkhtmltopdf.executable_path`, as the [gem's README](https://github.com/marqiushq/marqius-wkhtmltopdf-ruby#readme) shows.
+Do you work on a Mac and deploy to Linux? Add Linux to your `Gemfile.lock` once with `bundle lock --add-platform x86_64-linux` and then `bundle lock --add-platform aarch64-linux`. If your code names the program, point it at `MarqiusWkhtmltopdf.executable_path`, as the [gem's README](https://github.com/marqiushq/marqius-wkhtmltopdf-ruby#readme) shows.
 
 ## Make your first PDF
 
