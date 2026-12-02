@@ -1,8 +1,8 @@
-**A security fix for computers with Chrome or Chromium installed: a page's scripts can no longer read the computer's files through the browser. Update if you convert HTML you do not control.**
+**A device's own web panel with a self-signed certificate now loads, as it does with wkhtmltopdf.**
 
-- A page whose script needs what marqius-wkhtmltopdf does not run itself (`fetch`, `XMLHttpRequest`, modules) ran again in Chrome or Chromium when one was installed. There, its scripts could read any file on the computer into the PDF, even with local files blocked (the default) or limited by `--allow`, and the run ended without a warning.
-- Now a browser is used only with `--enable-local-file-access`, when the page may read every local file anyway. By default and with `--allow`, such a page prints as marqius-wkhtmltopdf's own run of its scripts leaves it, as on a computer with no browser; `--debug-javascript` says why no browser was used.
-- Not affected: the Docker images (they have no browser), computers without Chrome or Chromium, and runs with `MARQIUS_NO_BROWSER` set.
+- wkhtmltopdf takes a page from an HTTPS server whose certificate does not verify, and prints "Warning: SSL error ignored". marqius-wkhtmltopdf refused every such certificate, so a program taking a picture of its own panel at `https://localhost:<port>` (a Raspberry Pi project, for example) got none.
+- Now such a certificate is taken from this computer itself (`localhost`, 127.x.x.x, `::1`), reached directly, with the same "Warning: SSL error ignored". Every other server's certificate is still checked, because a run sends the login, the cookies, the extra headers and the form fields with its requests.
+- To take one from any server, as wkhtmltopdf does, add `--marqius-ignore-ssl-errors`, or set `MARQIUS_IGNORE_SSL_ERRORS=1` where a program cannot add options (Odoo, a wrapper library). Use either only for servers you trust. The web service (`serve`) refuses the option from a request.
 
 Every file below was built by this repository's release workflow on GitHub's own machines, with build provenance and a software bill of materials (SBOM). Check a file before you run it:
 
@@ -13,5 +13,5 @@ gh attestation verify marqius-wkhtmltopdf-linux-x86_64 -R marqiushq/marqius-wkht
 Check a Docker image with:
 
 ```
-gh attestation verify oci://marqius/wkhtmltopdf:0.12.18 -R marqiushq/marqius-wkhtmltopdf
+gh attestation verify oci://marqius/wkhtmltopdf:0.12.19 -R marqiushq/marqius-wkhtmltopdf
 ```
